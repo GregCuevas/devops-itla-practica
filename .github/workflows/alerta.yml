@@ -1,0 +1,32 @@
+name: Notificación a ntfy.sh
+
+# Se ejecuta cuando hay un push a la rama main
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+
+    steps:
+      # 1. Descargar el código del repositorio
+      - name: Checkout código
+        uses: actions/checkout@v3
+
+      # 2. Ejecutar el programa Hola Mundo
+      - name: Ejecutar Hola Mundo
+        run: node index.js
+
+      # 3. Enviar notificación a ntfy.sh
+      - name: Enviar notificación a ntfy.sh
+        run: |
+          curl -d "✅ Código subido exitosamente a main por ${{ github.actor }}! 
+          Repositorio: ${{ github.repository }}
+          Commit: ${{ github.event.head_commit.message }}
+          Hora: $(date)" \
+          -H "Title: GitHub Actions - DevOps ITLA" \
+          -H "Priority: default" \
+          -H "Tags: rocket,white_check_mark" \
+          https://ntfy.sh/devops-itla
